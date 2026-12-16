@@ -63,8 +63,8 @@
   .profile h1 {
     font-family: var(--display);
     font-weight: 400;
-    font-size: 4.25rem;
-    line-height: 0.95;
+    font-size: 3.5rem;
+    line-height: 1;
     letter-spacing: -0.01em;
     margin: 0 0 1.25rem;
   }
@@ -90,7 +90,7 @@
   main { max-width: 44rem; }
   .intro {
     font-family: var(--display);
-    font-size: 2rem;
+    font-size: 1.8rem;
     line-height: 1.25;
     margin: 0 0 1.25rem;
   }
@@ -119,6 +119,8 @@
 
   .pub { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; margin-bottom: 2.75rem; }
   .pub figure { margin: 0; background: #FFFFFF; border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem; align-self: start; }
+  .pub figure a { display: block; }
+  .pub figure img { width: 100%; height: auto; }
   .venue {
     display: inline-block; font-size: 0.85rem; font-weight: 600; color: var(--accent);
     border: 1px solid var(--accent); border-radius: 999px; padding: 0.05rem 0.65rem; margin-bottom: 0.6rem;
@@ -163,7 +165,7 @@
 <body>
 <div class="page">
   <aside class="profile">
-    <h1>Yutong<br>Wu</h1>
+    <h1>Yutong Wu</h1>
     <p class="role">M.S. student, Biomedical Data Science</p>
     <p class="org">Stanford University</p>
     <p class="status">Open to Summer 2027 internships</p>
@@ -196,7 +198,7 @@
     <section aria-labelledby="pubs">
       <h2 id="pubs">Publications</h2>
       <div class="pub">
-        <figure><a href="assets/vindr-ground-vqa.jpg"><img src="assets/vindr-ground-vqa.jpg" alt="Diagram comparing a chest X-ray with the evidence region masked and with an equally sized random region masked" loading="lazy"></a></figure>
+        <figure><a href="vindr-ground-vqa.jpg"><img src="vindr-ground-vqa.jpg" alt="Diagram comparing a chest X-ray with the evidence region masked and with an equally sized random region masked" loading="lazy"></a></figure>
         <div>
           <span class="venue">ML4H 2026</span>
           <h3>VinDr-Ground-VQA: A Grounded Chest X-ray VQA Benchmark with an Area-Matched Occlusion Control</h3>
@@ -206,7 +208,7 @@
         </div>
       </div>
       <div class="pub">
-        <figure><a href="assets/corrflownet.jpg"><img src="assets/corrflownet.jpg" alt="CorrFlowNet overview: a correlational autoencoder, latent flow matching with background alignment, rectified flow and an auxiliary classifier, and inference from an early CT to a generated follow-up CT" loading="lazy"></a></figure>
+        <figure><a href="corrflownet.jpg"><img src="corrflownet.jpg" alt="CorrFlowNet overview: a correlational autoencoder, latent flow matching with background alignment, rectified flow and an auxiliary classifier, and inference from an early CT to a generated follow-up CT" loading="lazy"></a></figure>
         <div>
           <span class="venue">AAAI 2026 Workshop</span>
           <h3>Early Lung Cancer Diagnosis from Virtual Follow-up LDCT Generation via Correlational Autoencoder and Latent Flow Matching</h3>
