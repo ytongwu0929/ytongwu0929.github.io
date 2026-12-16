@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yutong Wu</title>
+<meta name="description" content="Yutong Wu, M.S. student in Biomedical Data Science at Stanford. Research on vision-language models, spatial and streaming video understanding, and generative models for medical imaging.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2F4F1;
+    --surface: #FFFFFF;
+    --ink: #18211E;
+    --muted: #5C6A64;
+    --rule: #D3DBD6;
+    --accent: #1E6B58;
+    --accent-soft: #DDEBE5;
+    --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --text: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111816;
+      --surface: #18221F;
+      --ink: #E6ECE9;
+      --muted: #9DB0A8;
+      --rule: #2C3A35;
+      --accent: #7FCDB4;
+      --accent-soft: #1E332C;
+      color-scheme: dark;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  img { max-width: 100%; display: block; }
+
+  .page {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 4.5rem 2rem 3rem;
+    display: grid;
+    grid-template-columns: 19rem minmax(0, 1fr);
+    gap: 5rem;
+  }
+
+  /* Sidebar */
+  .profile { position: sticky; top: calc(3rem + env(safe-area-inset-top, 0px)); align-self: start; }
+  .profile h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 4.25rem;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 0 0 1.25rem;
+  }
+  .profile .role { margin: 0; font-weight: 500; }
+  .profile .org { margin: 0 0 1.5rem; color: var(--muted); }
+  .status {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    background: var(--accent-soft); color: var(--ink);
+    border-radius: 999px; padding: 0.35rem 0.9rem 0.35rem 0.75rem;
+    font-size: 0.95rem; margin: 0 0 2rem;
+  }
+  .status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); flex: none; }
+  .contact { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .contact li { border-bottom: 1px solid var(--rule); }
+  .contact a {
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: 0.65rem 0; text-decoration: none; color: var(--ink);
+  }
+  .contact a span:last-child { color: var(--muted); font-size: 0.95rem; }
+  .contact a:hover span:first-child { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Main column */
+  main { max-width: 44rem; }
+  .intro {
+    font-family: var(--display);
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 0 0 1.25rem;
+  }
+  .intro-sub { color: var(--muted); margin: 0; max-width: 38rem; }
+
+  section { margin-top: 4.5rem; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 2.25rem;
+    line-height: 1.1;
+    margin: 0 0 1.75rem;
+  }
+  h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.35; margin: 0 0 0.4rem; }
+  p { margin: 0 0 0.6rem; }
+  .muted { color: var(--muted); }
+
+  .research { display: grid; gap: 1.25rem; }
+  .research article {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 10px 10px 0;
+  }
+  .research p:last-child { margin-bottom: 0; }
+
+  .pub { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; margin-bottom: 2.75rem; }
+  .pub figure { margin: 0; background: #FFFFFF; border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem; align-self: start; }
+  .venue {
+    display: inline-block; font-size: 0.85rem; font-weight: 600; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 999px; padding: 0.05rem 0.65rem; margin-bottom: 0.6rem;
+  }
+  .authors { color: var(--muted); font-size: 0.98rem; margin-bottom: 0.6rem; }
+  .authors strong { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; gap: 0.6rem; margin-top: 0.8rem; flex-wrap: wrap; }
+  .actions a {
+    font-size: 0.92rem; font-weight: 500; text-decoration: none;
+    border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+    padding: 0.3rem 0.85rem; border-radius: 6px;
+  }
+  .actions a:hover { border-color: var(--accent); color: var(--accent); }
+  .equal { font-size: 0.92rem; color: var(--muted); margin-top: -1.5rem; }
+
+  .project { padding: 1.5rem 0; border-top: 1px solid var(--rule); }
+  .project:last-child { border-bottom: 1px solid var(--rule); }
+  .project .where { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .result { color: var(--accent); font-weight: 600; margin: 0.4rem 0 0; }
+
+  .edu { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.5rem; margin: 0; }
+  .edu dt { font-weight: 600; padding-top: 0.9rem; }
+  .edu dd { margin: 0; }
+  .edu .when { color: var(--muted); padding-top: 0.9rem; text-align: right; white-space: nowrap; }
+  .edu .deg { grid-column: 1 / -1; color: var(--muted); padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule); }
+
+  footer { margin-top: 4.5rem; color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 900px) {
+    .page { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 1.5rem 2.5rem; }
+    .profile { position: static; }
+    .profile h1 { font-size: 3.4rem; }
+    .intro { font-size: 1.65rem; }
+  }
+  @media (max-width: 560px) {
+    .pub { grid-template-columns: 1fr; gap: 1rem; }
+    .pub figure { max-width: 22rem; }
+    h2 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="profile">
+    <h1>Yutong<br>Wu</h1>
+    <p class="role">M.S. student, Biomedical Data Science</p>
+    <p class="org">Stanford University</p>
+    <p class="status">Open to Summer 2027 internships</p>
+    <ul class="contact">
+      <li><a href="mailto:owen463@stanford.edu"><span>Email</span><span>owen463@stanford.edu</span></a></li>
+      <li><a href="CV_Yutong_Wu.pdf"><span>CV</span><span>PDF</span></a></li>
+      <li><a href="https://www.linkedin.com/in/ytongwu"><span>LinkedIn</span><span>ytongwu</span></a></li>
+      <li><a href="https://github.com/ytongwu0929"><span>GitHub</span><span>ytongwu0929</span></a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <p class="intro">I study how vision-language models understand space and time in video, and how to tell when they are right for the right reasons.</p>
+    <p class="intro-sub">Before Stanford, I worked on generative models and evaluation methods for medical imaging, which led to two co-first-author papers. I’m interested in multimodal AI, generative models, and AI for healthcare.</p>
+
+    <section aria-labelledby="current">
+      <h2 id="current">Current research</h2>
+      <div class="research">
+        <article>
+          <h3>Room-level spatial layout from egocentric video</h3>
+          <p>Can a vision-language model build a map of a home, with which rooms connect and where each one is, from a single first-person walk? In preliminary experiments, current models place rooms at chance level even when given a 3D reconstruction or the ground-truth map, while a simple script recovers most of the layout from the same input.</p>
+        </article>
+        <article>
+          <h3>Proactive reminders and corrections in streaming video</h3>
+          <p>Streaming video assistants tend to accept false premises in user questions, and when the same event happens again they either miss it or repeat the same reminder. I’m working on making them handle both reliably.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="pubs">
+      <h2 id="pubs">Publications</h2>
+      <div class="pub">
+        <figure><a href="assets/vindr-ground-vqa.jpg"><img src="assets/vindr-ground-vqa.jpg" alt="Diagram comparing a chest X-ray with the evidence region masked and with an equally sized random region masked" loading="lazy"></a></figure>
+        <div>
+          <span class="venue">ML4H 2026</span>
+          <h3>VinDr-Ground-VQA: A Grounded Chest X-ray VQA Benchmark with an Area-Matched Occlusion Control</h3>
+          <p class="authors">Yifan Wang*, <strong>Yutong Wu*</strong></p>
+          <p>A balanced benchmark of 102,072 questions where the image is necessary, with a control that separates real evidence use from the generic damage caused by masking part of an image.</p>
+          <div class="actions"><a href="https://github.com/Yifan-wang-maybe/VinDr-Ground-VQA">Code</a></div>
+        </div>
+      </div>
+      <div class="pub">
+        <figure><a href="assets/corrflownet.jpg"><img src="assets/corrflownet.jpg" alt="CorrFlowNet overview: a correlational autoencoder, latent flow matching with background alignment, rectified flow and an auxiliary classifier, and inference from an early CT to a generated follow-up CT" loading="lazy"></a></figure>
+        <div>
+          <span class="venue">AAAI 2026 Workshop</span>
+          <h3>Early Lung Cancer Diagnosis from Virtual Follow-up LDCT Generation via Correlational Autoencoder and Latent Flow Matching</h3>
+          <p class="authors"><strong>Yutong Wu*</strong>, Yifan Wang*, Qining Zhang, Chuan Zhou, Lei Ying</p>
+          <p>Generates a one-year follow-up CT from a single baseline scan. Diagnosis from the generated scans is 15.1% better in AUPRC than from baseline scans, and comparable to real follow-ups.</p>
+          <div class="actions"><a href="https://arxiv.org/abs/2511.18185">Paper</a></div>
+        </div>
+      </div>
+      <p class="equal">* Equal contribution</p>
+    </section>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <article class="project">
+        <h3>Wearable AR glasses for real-time safety inspection</h3>
+        <p class="where">Graduation project, Shanghai Jiao Tong University</p>
+        <p>Fine-tuned three vision-language models of about 4B parameters with LoRA so they could run on a single device, for construction, industrial pipeline, and laboratory safety inspection.</p>
+        <p class="result">Up to 49.7% higher F1 than Gemini 2.5 Flash</p>
+      </article>
+      <article class="project">
+        <h3>Personalized blood glucose forecasting</h3>
+        <p class="where">Shanghai Jiao Tong University</p>
+        <p>Built a meta-reinforcement-learning ensemble that reweights Transformer, RNN, GRU, Random Forest, and XGBoost forecasters at every time step, and adapts the policy to each patient with MAML.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="edu">
+      <h2 id="edu">Education</h2>
+      <dl class="edu">
+        <dt>Stanford University</dt><dd class="when">2026 to 2028</dd>
+        <dd class="deg">M.S. in Biomedical Data Science, expected June 2028</dd>
+        <dt>University of Michigan, Ann Arbor</dt><dd class="when">2024 to 2026</dd>
+        <dd class="deg">B.S.E. in Data Science</dd>
+        <dt>Shanghai Jiao Tong University</dt><dd class="when">2022 to 2026</dd>
+        <dd class="deg">B.S.E. in Mechanical Engineering</dd>
+      </dl>
+    </section>
+
+    <footer>
+      <p>Last updated December 2026.</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
